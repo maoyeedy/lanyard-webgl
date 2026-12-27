@@ -6,7 +6,7 @@ Local server for Unity WebGL builds, on this PC and your network. It sends the h
 
 ## Start
 
-With [Node.js](https://nodejs.org) 22.12 or later, or [Bun](https://bun.sh):
+With [Node.js](https://nodejs.org) 24 or later, or [Bun](https://bun.sh):
 
 ```shell
 npx lanyard-webgl Builds
