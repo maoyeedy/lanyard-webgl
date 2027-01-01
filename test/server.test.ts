@@ -428,7 +428,8 @@ describe('lanyard CLI and runtime lifecycle', () => {
     let s: StartedServer | undefined
     try {
       s = await startServer(root, { HOST: '127.0.0.1', PORT: String(busy) })
-      expect(s.port).toBe(busy + 1)
+      // Something else may hold the very next port.
+      expect(s.port).toBeGreaterThan(busy)
       expect(s.stdout()).toContain(
         `Port ${busy} is in use, trying ${busy + 1}...`,
       )
@@ -454,7 +455,8 @@ describe('lanyard CLI and runtime lifecycle', () => {
       let s: StartedServer | undefined
       try {
         s = await startServer(root, { HOST: host, PORT: String(busy) })
-        expect(s.port).toBe(busy + 1)
+        // Something else may hold the very next port.
+        expect(s.port).toBeGreaterThan(busy)
       } finally {
         s?.stop()
         blocker.close()

@@ -147,15 +147,16 @@ describe('bound port reporting', () => {
       await sleep(5)
     }
     try {
-      expect(listeningPort).toBe(busy + 1)
+      // Something else may hold the very next port.
+      expect(listeningPort).toBeGreaterThan(busy)
       // The startup summary scan runs after listening starts, so the
       // callback fires while startServer is still pending.
       expect(listeningBeforeReturn).toBe(true)
       // The API reports the actual bound port, not the configured busy one.
       const res = await app.request('/__api/server')
       const body = (await res.json()) as { port: number; localUrl: string }
-      expect(body.port).toBe(busy + 1)
-      expect(body.localUrl).toBe(`http://127.0.0.1:${busy + 1}/`)
+      expect(body.port).toBe(listeningPort)
+      expect(body.localUrl).toBe(`http://127.0.0.1:${listeningPort}/`)
     } finally {
       const running = await pending
       await running.close()

@@ -124,10 +124,10 @@ export function startServer(
   let stdout = ''
   let stderr = ''
   return new Promise((resolve, reject) => {
-    const timer = setTimeout(
-      () => reject(new Error(`server did not start: ${stdout}${stderr}`)),
-      8000,
-    )
+    const timer = setTimeout(() => {
+      child.kill()
+      reject(new Error(`server did not start: ${stdout}${stderr}`))
+    }, 8000)
     child.stdout.on('data', (chunk: Buffer) => {
       stdout += chunk.toString()
       // The summary may carry ANSI styling when a test forces color.
